@@ -12,7 +12,7 @@ Fill in "Before" in Part A, and "After" in Part E.
 | Bytes of `GET /books?pageSize=50` | `curl` with `Accept-Encoding: gzip` (handout, Part A) | 7861 | 1352 |
 | First download: `index-….js` | `npm run build` in `web/` (size and gzip size) | 348.41 kB , gzip :59.53 kB | |
 | List page: Performance / Accessibility / Best practices / SEO | Lighthouse, Desktop | 100/90/100/92| |
-| List page: LCP / CLS | Lighthouse, Desktop | 0.4 s / 0.125| |
+| List page: LCP / CLS | Lighthouse, Desktop | 0.4 s / 0.125|  0.4 s / 0 |
 | Book page (`/books/1`): the 4 scores | Lighthouse, Desktop | 75 / 90/ 100 / 92| |
 
 Problems Lighthouse showed on the list page (Part A):
