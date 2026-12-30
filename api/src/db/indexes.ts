@@ -1,6 +1,9 @@
 // Indexes, created when the API starts (after the books are added).
 // Each one makes some reads faster, and every INSERT and UPDATE a little slower.
 export const INDEXES: readonly string[] = [
+  'CREATE INDEX books_title ON books (title)',
+  'CREATE INDEX books_genre_title ON books (genre, title)',
+
   // TODO B2: run `npm run explain` first and write down the plans and times.
   // Then add 2 indexes here, one string each, for example:
   //   'CREATE INDEX books_title ON books (title)',
