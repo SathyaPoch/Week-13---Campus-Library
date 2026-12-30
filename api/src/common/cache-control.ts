@@ -5,7 +5,7 @@ import { Header } from '@nestjs/common';
 // Public data that almost never changes: keep it for `seconds`, without asking again
 export const CacheFor = (seconds: number) =>
   Header('Cache-Control', `public, max-age=${seconds}`);
-
+// 
 // Public data that can change at any time: you may keep it, but ask the API
 // first each time (with the ETag). The API answers 304 Not Modified if it did not change.
 export const Revalidate = () => Header('Cache-Control', 'no-cache');

@@ -6,7 +6,7 @@ import { ReservationsService } from './reservations.service.js';
 
 @Controller('reservations')
 export class ReservationsController {
-  constructor(private readonly reservations: ReservationsService) {}
+  constructor(private readonly reservations: ReservationsService) { }
 
   @Post()
   create(@Body() dto: CreateReservationDto) {
@@ -14,6 +14,7 @@ export class ReservationsController {
   }
 
   // One student's reservations: personal data (TODO B4)
+  @NoStore()
   @Get()
   forStudent(@Query() query: ListReservationsQuery) {
     return this.reservations.forStudent(query.studentId);

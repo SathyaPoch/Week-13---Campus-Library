@@ -11,20 +11,24 @@ export class BooksController {
   // and under @Get() in reservations.controller.ts. Read the table in the handout.
 
   // The eight genres change only when the library adds a new shelf
+  @CacheFor(86400)
   @Get('genres')
   genres() {
     return this.books.genres();
   }
 
   // Public, but a new book can arrive at any time
+  @Revalidate()
   @Get('books')
   list(@Query() query: ListBooksQuery) {
     return this.books.list(query);
   }
 
   // Public, but "available" changes with every reservation
+  @Revalidate()
   @Get('books/:id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.books.findOne(id);
   }
+  
 }
